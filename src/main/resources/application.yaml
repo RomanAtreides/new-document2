@@ -1,3 +1,25 @@
 spring:
   application:
     name: newdocument
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${NEW_DOCUMENT_DB_URL}
+    username: ${NEW_DOCUMENT_DB_USERNAME}
+    password: ${NEW_DOCUMENT_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  profiles:
+    active:
+      - dev
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+
+logging:
+  level:
+    root: info

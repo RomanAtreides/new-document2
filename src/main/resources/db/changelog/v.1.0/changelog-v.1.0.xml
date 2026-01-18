@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
+
+    <include file="changelog-1-create-table-performers.xml" relativeToChangelogFile="true"/>
+    <include file="changelog-2-create-table-internal-managers.xml" relativeToChangelogFile="true"/>
+    <include file="changelog-3-create-table-foreign-managers.xml" relativeToChangelogFile="true"/>
+    <include file="changelog-4-create-table-text-blocks.xml" relativeToChangelogFile="true"/>
+</databaseChangeLog>

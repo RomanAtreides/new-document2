@@ -1,0 +1,12 @@
+spring:
+  jpa:
+    open-in-view: false
+  liquibase:
+    enabled: false
+
+logging:
+  level:
+    liquibase: error
+    org:
+      hibernate:
+        orm: error
