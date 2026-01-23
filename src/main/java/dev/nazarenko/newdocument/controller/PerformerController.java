@@ -2,7 +2,9 @@ package dev.nazarenko.newdocument.controller;
 
 import dev.nazarenko.newdocument.model.manager.Performer;
 import dev.nazarenko.newdocument.service.PerformerService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -18,26 +20,26 @@ public class PerformerController {
         this.performerService = performerService;
     }
 
-    @GetMapping("/find")
-    public Performer findPerformer() {
-        UUID id = UUID.fromString("a3ce6fff-a19b-497a-9f47-a5eed489879a");
-        return performerService.findPerformerById(id);
+    @GetMapping("/find/{id}")
+    public Performer findPerformer(@PathVariable String id) {
+        UUID uuid = UUID.fromString(id);
+        return performerService.findPerformerById(uuid);
     }
 
     @GetMapping("/create")
-    public void createPerformer() {
+    public void createPerformer(BCryptPasswordEncoder encoder) {
         Performer performer = new Performer(
                 UUID.randomUUID(),
-                "LastName",
-                "FirstName",
-                "FatherName",
+                "Performer1",
+                "Test",
+                "Test",
                 "Position",
                 "ToLastName",
                 "ToPosition",
                 "0-00",
-                "test-user@email.com",
-                "password",
-                "user"
+                "test-performer1@email.com",
+                encoder.encode("password"),
+                "admin"
         );
         performerService.createPerformer(performer);
     }

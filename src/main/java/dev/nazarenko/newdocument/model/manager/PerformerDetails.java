@@ -7,11 +7,11 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Arrays;
 import java.util.Collection;
 
-public class SecurityEmployee implements UserDetails {
+public class PerformerDetails implements UserDetails {
 
     private final Performer performer;
 
-    public SecurityEmployee(Performer performer) {
+    public PerformerDetails(Performer performer) {
         this.performer = performer;
     }
 
